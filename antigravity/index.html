@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barina Boutique | Premium Fashion</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Components will be loaded here -->
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Elegance Redefined</h1>
+        <p>Discover our latest collection of premium apparel designed for the modern individual.</p>
+        <a href="shop.html" class="btn">Shop Collection</a>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <h2 class="text-center mb-2">Featured Collection</h2>
+        <div class="product-grid" id="featuredProducts" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;">
+            <!-- Products will be loaded via JS -->
+        </div>
+        <div class="text-center" style="margin-top: 4rem;">
+            <a href="shop.html" class="btn btn-outline">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" style="background-color: var(--color-bg-light);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+            <div>
+                <h2>Our Philosophy</h2>
+                <p class="mb-1">At Barina, we believe that fashion is an expression of self. Our pieces are crafted with sustainability and timeless elegance in mind.</p>
+                <p class="mb-1">Every stitch tells a story of quality and dedication. Join us in our journey towards a more conscious and stylish future.</p>
+                <a href="about.html" class="btn">Read Our Story</a>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Barina Workshop" style="width: 100%; height: auto;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadComponents();
+        
+        // Load Featured Products (First 4)
+        const grid = document.getElementById('featuredProducts');
+        products.slice(0, 4).forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${product.category}</div>
+                    <div class="product-title">${product.name}</div>
+                    <div class="product-price">$${product.price.toFixed(2)}</div>
+                    <a href="product.html?id=${product.id}" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.8rem; margin-top: 8px;">View Details</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    });
+</script>
+</body>
+</html>

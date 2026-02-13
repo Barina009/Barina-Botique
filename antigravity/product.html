@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Barina Boutique</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container section-padding" style="margin-top: 40px;" id="productContainer">
+        <!-- Product Details Loaded Here -->
+    </div>
+
+    <section class="section-padding" style="background-color: var(--color-bg-light);">
+        <div class="container">
+            <h3 class="text-center mb-2">You Might Also Like</h3>
+            <div class="product-grid" id="relatedProducts"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;">
+                <!-- Related Products Loaded Here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadComponents();
+
+            // Get ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+
+            const product = products.find(p => p.id === productId);
+            const container = document.getElementById('productContainer');
+
+            if (!product) {
+                container.innerHTML = `<div class='text-center'><h2>Product not found</h2><a href='shop.html' class='btn'>Back to Shop</a></div>`;
+            } else {
+                // Render Product Details
+                container.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: start;">
+                    <div class="product-image-large">
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; border-radius: 4px;">
+                    </div>
+                    
+                    <div class="product-details">
+                        <div style="font-size: 0.9rem; color: #666; text-transform: uppercase; margin-bottom: 1rem;">${product.category}</div>
+                        <h1 class="mb-1" style="font-size: 2.5rem;">${product.name}</h1>
+                        <div class="product-price mb-2" style="font-size: 2rem; color: var(--color-secondary); font-weight: 700;">$${product.price.toFixed(2)}</div>
+                        
+                        <p class="mb-2" style="line-height: 1.8;">
+                            Experience the epitome of luxury with our ${product.name.toLowerCase()}. 
+                            Expertly crafted from the finest materials, this piece is designed to elevate your wardrobe 
+                            with timeless elegance and superior comfort. Perfect for any occasion where you want to make a statement.
+                        </p>
+                        
+                        <form action="#" style="margin-bottom: 2rem;">
+                            <div class="mb-2">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Size</label>
+                                <div style="display: flex; gap: 1rem;">
+                                    <button type="button" class="btn btn-outline" style="padding: 10px 20px;">XS</button>
+                                    <button type="button" class="btn btn-outline" style="padding: 10px 20px;">S</button>
+                                    <button type="button" class="btn btn-outline" style="padding: 10px 20px;">M</button>
+                                    <button type="button" class="btn btn-outline" style="padding: 10px 20px;">L</button>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn" style="width: 100%; padding: 15px;">Add to Cart</button>
+                        </form>
+                        
+                        <div style="border-top: 1px solid #eee; padding-top: 1rem; font-size: 0.9rem; color: #666;">
+                            <p><i class="fas fa-truck" style="margin-right: 10px;"></i> Free shipping on orders over $200</p>
+                            <p style="margin-top: 0.5rem;"><i class="fas fa-undo" style="margin-right: 10px;"></i> 30-day return policy</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+                // Render Related Products
+                const relatedGrid = document.getElementById('relatedProducts');
+                let count = 0;
+                products.forEach(p => {
+                    if (p.id !== product.id && count < 3) {
+                        const card = document.createElement('div');
+                        card.className = 'product-card';
+                        card.innerHTML = `
+                        <div class="product-image">
+                            <img src="${p.image}" alt="${p.name}">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">${p.category}</div>
+                            <div class="product-title">${p.name}</div>
+                            <div class="product-price">$${p.price.toFixed(2)}</div>
+                            <a href="product.html?id=${p.id}" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.8rem; margin-top: 8px;">View Details</a>
+                        </div>
+                    `;
+                        relatedGrid.appendChild(card);
+                        count++;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
